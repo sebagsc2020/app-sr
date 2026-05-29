@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generar Icono - Aventura Total</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; background: #f0f0f0; }
+        canvas { border: 2px solid #ddd; border-radius: 20px; margin: 20px; }
+        button { padding: 15px 30px; font-size: 18px; background: #667eea; color: white; border: none; border-radius: 10px; cursor: pointer; }
+        button:hover { background: #764ba2; }
+    </style>
+</head>
+<body>
+    <h1>🎨 Generador de Icono - Aventura Total</h1>
+    <canvas id="canvas" width="512" height="512"></canvas>
+    <br>
+    <button onclick="descargarIcono()">📥 Descargar Icono 512x512</button>
+    <p style="margin-top: 20px; color: #666;">Guarda esta imagen en la carpeta /icons/ como icon-512.png</p>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Fondo gradiente
+        const gradient = ctx.createLinearGradient(0, 0, 512, 512);
+        gradient.addColorStop(0, '#667eea');
+        gradient.addColorStop(1, '#764ba2');
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, 512, 512, 80);
+        ctx.fill();
+        
+        // Montaña
+        ctx.fillStyle = 'white';
+        ctx.beginPath();
+        ctx.moveTo(156, 350);
+        ctx.lineTo(256, 180);
+        ctx.lineTo(356, 350);
+        ctx.fill();
+        
+        // Texto
+        ctx.fillStyle = 'white';
+        ctx.font = 'bold 60px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('AT', 256, 430);
+        
+        function descargarIcono() {
+            const link = document.createElement('a');
+            link.download = 'icon-512.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>
